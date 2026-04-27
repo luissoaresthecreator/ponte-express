@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ponte Express — Conectando Você à China</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — Editorial Luxo Asiático
+   Paleta: Carvão profundo + Lacre + Ouro seco
+   Tipografia: Playfair Display + Outfit + Space Mono
+   Estética: Magazine de alto padrão, assimétrico,
+             com elementos gráficos inesperados
+═══════════════════════════════════════════ */
+
+:root {
+  --ink:       #080808;
+  --ink-2:     #0f0f0f;
+  --ink-3:     #161616;
+  --ink-4:     #1e1e1e;
+  --ink-5:     #272727;
+  --lacre:     #C8102E;
+  --lacre-dim: rgba(200,16,46,0.12);
+  --lacre-mid: rgba(200,16,46,0.35);
+  --amber:     #D4890A;
+  --amber-dim: rgba(212,137,10,0.12);
+  --amber-mid: rgba(212,137,10,0.3);
+  --cream:     #EDE8DF;
+  --cream-2:   #C8C0B4;
+  --cream-3:   #8A8278;
+  --silk:      rgba(237,232,223,0.06);
+  --silk-2:    rgba(237,232,223,0.03);
+  --line:      rgba(237,232,223,0.08);
+  --line-gold: rgba(212,137,10,0.2);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--ink);
+  color: var(--cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── SILK TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,255,255,0.008) 2px,
+      rgba(255,255,255,0.008) 4px
+    );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ── GRAIN ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.8;
+}
+
+/* ══════════════════════════════
+   REVEAL SYSTEM
+══════════════════════════════ */
+.r-up    { opacity:0; transform:translateY(40px);   transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+.r-left  { opacity:0; transform:translateX(-50px);  transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+.r-right { opacity:0; transform:translateX(50px);   transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+.r-fade  { opacity:0;                               transition:opacity .9s ease; }
+.r-up.on, .r-left.on, .r-right.on, .r-fade.on { opacity:1; transform:none; }
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* ══════════════════════════════
+   KEYFRAMES
+══════════════════════════════ */
+@keyframes blink     { 0%,100%{opacity:1}50%{opacity:0} }
+@keyframes drift-up  { from{transform:translateY(0);opacity:.6} to{transform:translateY(-110vh);opacity:0} }
+@keyframes logo-in   { from{opacity:0;letter-spacing:.4em} to{opacity:1;letter-spacing:.06em} }
+@keyframes h1-in     { from{opacity:0;transform:translateY(60px) skewY(3deg)} to{opacity:1;transform:none} }
+@keyframes sub-in    { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+@keyframes line-grow { from{transform:scaleX(0)} to{transform:scaleX(1)} }
+@keyframes glow-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(200,16,46,0)}
+  50%{box-shadow:0 0 0 18px rgba(200,16,46,0)}
+}
+
+/* ══════════════════════════════
+   URGENCY TICKER
+══════════════════════════════ */
+.ticker {
+  background: var(--lacre);
+  padding: .5rem 6vw;
+  display: flex; align-items: center; justify-content: center; gap: .75rem;
+  font-family: 'Space Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.ticker::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: rgba(255,255,255,.3);
+}
+.ticker-dot { animation: blink 1s step-end infinite; }
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 6vw;
+  position: sticky; top: 0; z-index: 300;
+  background: rgba(8,8,8,.88);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid var(--line);
+  transition: padding .4s ease;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--cream);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--lacre); font-style: italic; }
+
+.nav-right { display: flex; align-items: center; gap: 1.5rem; }
+
+.nav-link {
+  font-size: .75rem; font-weight: 500;
+  letter-spacing: .1em; text-transform: uppercase;
+  color: var(--cream-3); text-decoration: none;
+  transition: color .2s;
+}
+.nav-link:hover { color: var(--cream); }
+
+.nav-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: #fff;
+  background: var(--lacre);
+  border: none; border-radius: 2px;
+  padding: .6rem 1.4rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+  position: relative; overflow: hidden;
+}
+.nav-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,.1);
+  opacity: 0; transition: opacity .2s;
+}
+.nav-btn:hover { background: #a50d25; transform: translateY(-1px); }
+.nav-btn:hover::after { opacity: 1; }
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 6vw;
+  position: relative;
+  overflow: hidden;
+  gap: 4rem;
+}
+
+/* Background: vertical lines like a ledger */
+.hero-grid-lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, var(--line) 0px, transparent 1px, transparent 120px);
+  opacity: .4;
+}
+
+/* Diagonal red slash */
+.hero-slash {
+  position: absolute;
+  top: -10%; right: -5%;
+  width: 55vw; height: 130%;
+  background: linear-gradient(135deg, rgba(200,16,46,.04) 0%, transparent 60%);
+  border-left: 1px solid var(--lacre-mid);
+  transform: skewX(-8deg);
+  pointer-events: none;
+}
+
+/* Floating particles */
+#heroParticles { position:absolute; inset:0; pointer-events:none; z-index:1; }
+
+.hero-left {
+  position: relative; z-index: 2;
+  padding: 8rem 0;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-family: 'Space Mono', monospace;
+  font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--lacre);
+  margin-bottom: 2rem;
+  animation: sub-in .6s ease both;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block; width: 28px; height: 1px;
+  background: var(--lacre);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 5.5vw, 6rem);
+  font-weight: 900;
+  line-height: .95;
+  color: var(--cream);
+  margin-bottom: 2rem;
+  animation: h1-in .8s .1s cubic-bezier(.16,1,.3,1) both;
+}
+
+.hero h1 .em-line {
+  display: block;
+  color: var(--lacre);
+  font-style: italic;
+}
+
+.hero h1 .ghost-line {
+  display: block;
+  -webkit-text-stroke: 1px rgba(237,232,223,.25);
+  color: transparent;
+  font-style: normal;
+}
+
+.hero-body {
+  font-size: .95rem; font-weight: 300;
+  color: var(--cream-2); line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 2.5rem;
+  animation: sub-in .8s .22s cubic-bezier(.16,1,.3,1) both;
+}
+
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: sub-in .8s .3s cubic-bezier(.16,1,.3,1) both;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: var(--lacre);
+  color: #fff;
+  font-family: 'Space Mono', monospace;
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: .9rem 2rem;
+  border: none; border-radius: 2px;
+  text-decoration: none; cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: background .2s, transform .2s, box-shadow .2s;
+  animation: glow-pulse 3s ease infinite;
+}
+.btn-primary:hover { background: #a50d25; transform: translateY(-2px); box-shadow: 0 8px 40px rgba(200,16,46,.4); }
+.btn-primary svg { width: 14px; height: 14px; transition: transform .2s; }
+.btn-primary:hover svg { transform: translateX(4px); }
+
+.btn-outline {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: transparent;
+  color: var(--cream-2);
+  font-family: 'Space Mono', monospace;
+  font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: .9rem 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  text-decoration: none; cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.btn-outline:hover { border-color: var(--amber); color: var(--cream); background: var(--amber-dim); }
+
+/* Hero right: stat card */
+.hero-right {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; gap: 1.5rem;
+  padding: 8rem 0;
+}
+
+.stat-block {
+  background: var(--ink-3);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--lacre);
+  padding: 1.4rem 1.8rem;
+  position: relative;
+  transition: border-color .3s, transform .3s, background .3s;
+}
+.stat-block:hover { border-color: var(--lacre); border-left-color: var(--lacre); transform: translateX(6px); background: var(--ink-4); }
+
+.stat-block:nth-child(2) { margin-left: 2rem; border-left-color: var(--amber); }
+.stat-block:nth-child(2):hover { border-left-color: var(--amber); }
+.stat-block:nth-child(4) { margin-left: 1rem; border-left-color: var(--amber); }
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; font-weight: 900; line-height: 1;
+  color: var(--cream);
+  margin-bottom: .2rem;
+}
+.stat-num span { color: var(--lacre); }
+.stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: .62rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--cream-3);
+}
+
+/* bottom rule under hero */
+.hero-rule {
+  position: absolute; bottom: 0; left: 6vw; right: 6vw; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--lacre-mid), transparent);
+  transform-origin: left;
+  animation: line-grow 1s 1s ease both;
+}
+
+/* ══════════════════════════════
+   SECTION SHARED
+══════════════════════════════ */
+.section-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: .62rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--lacre);
+  display: flex; align-items: center; gap: .75rem;
+  margin-bottom: 1.2rem;
+}
+.section-eyebrow::before {
+  content: '';
+  display: block; width: 20px; height: 1px; background: var(--lacre);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 900; line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+.section-title i { font-style: italic; color: var(--lacre); }
+.section-title .ghost {
+  -webkit-text-stroke: 1px rgba(237,232,223,.2);
+  color: transparent;
+}
+
+.section-body {
+  font-size: .95rem; font-weight: 300;
+  color: var(--cream-2); line-height: 1.8;
+}
+
+hr.rule {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+/* ══════════════════════════════
+   GARIMPO SECTION
+══════════════════════════════ */
+.garimpo {
+  padding: 8rem 6vw;
+  background: var(--ink-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.garimpo::before {
+  content: 'GARIMPO';
+  position: absolute;
+  right: -2rem; top: 50%; transform: translateY(-50%) rotate(90deg);
+  font-family: 'Playfair Display', serif;
+  font-size: 8rem; font-weight: 900; font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(237,232,223,.04);
+  pointer-events: none; white-space: nowrap;
+  letter-spacing: .05em;
+}
+
+.garimpo-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 6rem;
+  align-items: start;
+}
+
+/* Platform cards — redesigned as editorial rows */
+.platform-list { margin-top: 2.5rem; border-top: 1px solid var(--line); }
+
+.plat-row {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding .2s;
+  cursor: default;
+}
+.plat-row:hover { padding-left: 8px; }
+.plat-row:hover .plat-name { color: var(--cream); }
+.plat-row:hover .plat-accent { opacity: 1; }
+
+.plat-idx {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem; color: var(--cream-3);
+  width: 20px; flex-shrink: 0;
+}
+.plat-name {
+  flex: 1;
+  font-size: .9rem; font-weight: 600; color: var(--cream-2);
+  transition: color .2s;
+}
+.plat-tag-new {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem; letter-spacing: .1em; text-transform: uppercase;
+  padding: .2rem .5rem; border-radius: 1px;
+}
+.plat-tag-new.lacre  { background: var(--lacre-dim); color: #ff6b6b; border: 1px solid var(--lacre-mid); }
+.plat-tag-new.gold   { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-mid); }
+.plat-accent {
+  width: 6px; height: 6px; border-radius: 50%;
+  flex-shrink: 0; opacity: .3; transition: opacity .2s;
+}
+
+/* Bonus cards */
+.bonus-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 2.5rem; }
+
+.bonus-card {
+  background: var(--ink-4);
+  border: 1px solid var(--line-gold);
+  border-left: 3px solid var(--amber);
+  padding: 1.2rem 1.5rem;
+  transition: background .25s, transform .25s;
+}
+.bonus-card:hover { background: var(--ink-5); transform: translateX(4px); }
+.bonus-card h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: .85rem; font-weight: 700;
+  color: var(--amber); margin-bottom: .3rem;
+}
+.bonus-card p { font-size: .78rem; color: var(--cream-3); line-height: 1.6; }
+
+/* ══════════════════════════════
+   STEPS — TIMELINE REDESIGN
+══════════════════════════════ */
+.steps {
+  padding: 8rem 6vw;
+  position: relative;
+}
+
+.steps-inner { max-width: 900px; margin: 0 auto; }
+.steps-header { margin-bottom: 5rem; }
+
+.timeline {
+  position: relative;
+  padding-left: 3rem;
+}
+
+/* vertical line */
+.timeline::before {
+  content: '';
+  position: absolute; left: 8px; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--lacre-mid), var(--amber-mid), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 4rem 2.5rem;
+}
+.timeline-item:last-child { padding-bottom: 0; }
+
+/* dot */
+.timeline-item::before {
+  content: '';
+  position: absolute; left: -2rem; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--lacre);
+  background: var(--ink);
+  transition: background .3s, border-color .3s, box-shadow .3s;
+}
+.timeline-item:hover::before {
+  background: var(--lacre);
+  box-shadow: 0 0 16px rgba(200,16,46,.5);
+}
+
+.ti-meta {
+  display: flex; align-items: baseline; gap: 1rem; margin-bottom: .6rem;
+}
+.ti-num {
+  font-family: 'Space Mono', monospace;
+  font-size: .6rem; color: var(--lacre);
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.ti-cat {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem; color: var(--cream-3);
+  letter-spacing: .12em; text-transform: uppercase;
+}
+
+.ti-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 700; font-style: italic;
+  color: var(--cream);
+  margin-bottom: .6rem;
+  transition: color .2s;
+}
+.timeline-item:hover .ti-title { color: var(--amber); }
+
+.ti-body { font-size: .88rem; color: var(--cream-2); line-height: 1.75; max-width: 600px; }
+
+.ti-pills {
+  display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem;
+}
+.ti-pill {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem; letter-spacing: .06em;
+  padding: .2rem .65rem; border-radius: 1px;
+  background: var(--ink-4);
+  border: 1px solid var(--line);
+  color: var(--cream-3);
+  transition: border-color .2s, color .2s;
+}
+.ti-pill:hover { border-color: var(--lacre-mid); color: var(--cream-2); }
+
+/* animated plane */
+.plane-wrap {
+  position: absolute; left: -1.6rem; top: 0;
+  pointer-events: none; z-index: 2;
+  font-size: .9rem;
+  filter: drop-shadow(0 0 8px rgba(200,16,46,.7));
+  transition: top .45s cubic-bezier(.16,1,.3,1);
+  opacity: 0;
+}
+
+/* ══════════════════════════════
+   PRICING — FULL REDESIGN
+══════════════════════════════ */
+.pricing {
+  padding: 8rem 6vw;
+  background: var(--ink-2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* decorative big number bg */
+.pricing::before {
+  content: '¥';
+  position: absolute; right: 4vw; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 40vw; font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(237,232,223,.025);
+  pointer-events: none; line-height: 1;
+}
+
+.pricing-header { max-width: 540px; margin-bottom: 4rem; }
+
+.pricing-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  max-width: 900px;
+  border: 1px solid var(--line);
+}
+
+.plan {
+  background: var(--ink-3);
+  padding: 3rem 2.5rem;
+  position: relative;
+  transition: background .3s;
+}
+.plan:first-child { border-right: 1px solid var(--line); }
+.plan:hover { background: var(--ink-4); }
+
+.plan.hero-plan {
+  background: var(--ink-3);
+  border-top: 3px solid var(--lacre);
+}
+.plan.hero-plan::before {
+  content: 'RECOMENDADO';
+  position: absolute; top: -1px; right: 2rem;
+  background: var(--lacre);
+  color: #fff;
+  font-family: 'Space Mono', monospace;
+  font-size: .55rem; letter-spacing: .14em;
+  padding: .25rem .8rem;
+  border-radius: 0 0 3px 3px;
+}
+
+.plan-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: .58rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--lacre); margin-bottom: .5rem;
+}
+.plan-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.7rem; font-weight: 700;
+  color: var(--cream); margin-bottom: .5rem;
+}
+.plan-pitch {
+  font-size: .83rem; color: var(--cream-3); line-height: 1.65;
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.plan-price-wrap { display: flex; align-items: baseline; gap: .3rem; margin-bottom: 2rem; }
+.plan-cur { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--cream-3); }
+.plan-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem; font-weight: 900; line-height: 1;
+  color: var(--cream);
+}
+.plan-period { font-size: .75rem; color: var(--cream-3); align-self: flex-end; margin-bottom: 8px; }
+
+.plan-feats { list-style: none; display: flex; flex-direction: column; gap: .75rem; margin-bottom: 2.5rem; }
+.plan-feats li {
+  font-size: .83rem; color: var(--cream-2);
+  display: flex; align-items: flex-start; gap: .75rem; line-height: 1.5;
+}
+.feat-mark { color: var(--amber); flex-shrink: 0; margin-top: 1px; }
+.plan-feats li strong { color: var(--cream); font-weight: 600; }
+
+.plan-scarcity {
+  font-family: 'Space Mono', monospace;
+  font-size: .62rem; letter-spacing: .08em;
+  color: #ff7070; background: var(--lacre-dim);
+  border: 1px solid var(--lacre-mid);
+  padding: .4rem .8rem; margin-bottom: 1.5rem;
+  display: inline-block; border-radius: 1px;
+}
+
+.btn-plan-main {
+  display: block; width: 100%; text-align: center;
+  background: var(--lacre); color: #fff;
+  font-family: 'Space Mono', monospace;
+  font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 1rem; border-radius: 2px;
+  border: none; text-decoration: none; cursor: pointer;
+  transition: background .2s, transform .15s, box-shadow .2s;
+}
+.btn-plan-main:hover { background: #a50d25; transform: translateY(-2px); box-shadow: 0 6px 30px rgba(200,16,46,.4); }
+
+.btn-plan-ghost {
+  display: block; width: 100%; text-align: center;
+  background: transparent; color: var(--cream-2);
+  font-family: 'Space Mono', monospace;
+  font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+  padding: 1rem; border-radius: 2px;
+  border: 1px solid var(--line);
+  text-decoration: none; cursor: pointer;
+  transition: border-color .2s, background .2s, color .2s;
+}
+.btn-plan-ghost:hover { border-color: var(--amber); background: var(--amber-dim); color: var(--cream); }
+
+.pricing-footer {
+  max-width: 900px; margin-top: 1.5rem;
+  font-family: 'Space Mono', monospace;
+  font-size: .62rem; color: var(--cream-3); letter-spacing: .06em;
+}
+
+/* ══════════════════════════════
+   GUARANTEE
+══════════════════════════════ */
+.guarantee {
+  padding: 6rem 6vw;
+  display: grid; grid-template-columns: auto 1fr; gap: 4rem;
+  max-width: 900px; margin: 0 auto;
+  align-items: center;
+}
+
+.guarantee-emblem {
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 1px solid var(--lacre-mid);
+  background: var(--lacre-dim);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: box-shadow .3s, transform .3s;
+  cursor: default;
+}
+.guarantee-emblem:hover {
+  box-shadow: 0 0 30px rgba(200,16,46,.25);
+  transform: scale(1.06);
+}
+.g-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem; font-weight: 900; color: var(--lacre); line-height: 1;
+}
+.g-label {
+  font-family: 'Space Mono', monospace;
+  font-size: .48rem; letter-spacing: .1em; text-transform: uppercase; color: var(--cream-3);
+}
+
+.guarantee-copy h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 700; font-style: italic;
+  color: var(--cream); margin-bottom: .75rem;
+}
+.guarantee-copy p { font-size: .9rem; color: var(--cream-2); line-height: 1.8; }
+
+/* ══════════════════════════════
+   FAQ
+══════════════════════════════ */
+.faq-section {
+  padding: 8rem 6vw;
+  background: var(--ink-2);
+}
+.faq-inner { max-width: 760px; margin: 0 auto; }
+.faq-header { margin-bottom: 4rem; }
+
+.faq-item {
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  overflow: hidden;
+}
+.faq-q {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.4rem 0; cursor: pointer; gap: 1rem;
+  transition: padding .2s;
+}
+.faq-q:hover { padding-left: 4px; }
+.faq-q-text {
+  font-size: .92rem; font-weight: 500; color: var(--cream); line-height: 1.4;
+}
+.faq-icon {
+  width: 22px; height: 22px; flex-shrink: 0;
+  border: 1px solid var(--line); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; font-size: .9rem;
+  color: var(--lacre); font-weight: 700;
+  transition: border-color .25s, background .25s, transform .3s;
+}
+.faq-item.open .faq-icon {
+  border-color: var(--lacre); background: var(--lacre-dim);
+  transform: rotate(45deg);
+}
+.faq-body {
+  font-size: .85rem; color: var(--cream-2); line-height: 1.8;
+  max-height: 0; overflow: hidden;
+  transition: max-height .4s ease, padding .4s;
+}
+.faq-item.open .faq-body { max-height: 300px; padding-bottom: 1.4rem; }
+.faq-body strong { color: var(--amber); font-weight: 600; }
+
+/* ══════════════════════════════
+   FINAL CTA
+══════════════════════════════ */
+.final {
+  padding: 10rem 6vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(200,16,46,.07), transparent);
+}
+
+.final-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--lacre); margin-bottom: 1.5rem;
+  display: flex; align-items: center; justify-content: center; gap: .75rem;
+}
+.final-eyebrow::before, .final-eyebrow::after {
+  content: ''; display: block; flex: 1; max-width: 60px; height: 1px; background: var(--lacre-mid);
+}
+
+.final h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 900; line-height: .98;
+  color: var(--cream); margin-bottom: 1.5rem;
+  position: relative; z-index: 1;
+}
+.final h2 em { font-style: italic; color: var(--lacre); }
+
+.final p {
+  font-size: 1rem; color: var(--cream-2); max-width: 480px;
+  margin: 0 auto 3rem; font-weight: 300; line-height: 1.75;
+  position: relative; z-index: 1;
+}
+
+.final-trust {
+  margin-top: 1.5rem;
+  font-family: 'Space Mono', monospace;
+  font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--cream-3);
+  display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+}
+.final-trust span::before { content: '— '; color: var(--lacre-mid); }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 2rem 6vw;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: .95rem; font-weight: 700;
+  color: var(--cream);
+}
+.footer-logo span { color: var(--lacre); font-style: italic; }
+footer p { font-size: .7rem; color: var(--cream-3); font-family: 'Space Mono', monospace; letter-spacing: .05em; }
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding-top: 4rem; gap: 2rem; }
+  .hero-right { padding-top: 0; padding-bottom: 4rem; }
+  .stat-block:nth-child(2),
+  .stat-block:nth-child(4) { margin-left: 0; }
+  .garimpo-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .plan:first-child { border-right: none; border-bottom: 1px solid var(--line); }
+  .guarantee { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .hero-slash { display: none; }
+  .nav-link { display: none; }
+}
+
+@media(max-width: 600px) {
+  .hero-actions { flex-direction: column; }
+  .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ▓▓▓ TICKER ▓▓▓ -->
+<div class="ticker">
+  <span class="ticker-dot">●</span>
+  TURMA AO VIVO — apenas <strong>8 vagas</strong> restantes para atenção individualizada
+  <span class="ticker-dot">●</span>
+</div>
+
+<!-- ▓▓▓ NAV ▓▓▓ -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Ponte <span>Express</span></a>
+  <div class="nav-right">
+    <a href="#steps"   class="nav-link">O Método</a>
+    <a href="#pricing" class="nav-link">Planos</a>
+    <a href="#pricing" class="nav-btn">Garantir Vaga →</a>
+  </div>
+</nav>
+
+<!-- ▓▓▓ HERO ▓▓▓ -->
+<section class="hero" id="home">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-slash"></div>
+  <div id="heroParticles"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">Conectando Você à China</div>
+
+    <h1>
+      Pare de Pagar
+      <span class="em-line">5× Mais Caro</span>
+      <span class="ghost-line">Pelo Mesmo</span>
+      Produto.
+    </h1>
+
+    <p class="hero-body">
+      Domine o Hubbuy e o Hoobuy — compre direto da fonte, marcas e
+      eletrônicos ao preço de custo, sem medo de taxas, sem burocracia
+      e sem intermediários.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">
+        Quero Começar Agora
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#steps" class="btn-outline">Ver o Método</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-block r-right d1">
+      <div class="stat-num"><span id="c1">0</span>+</div>
+      <div class="stat-label">Pedidos Importados</div>
+    </div>
+    <div class="stat-block r-right d2">
+      <div class="stat-num">R$<span id="c2">0</span></div>
+      <div class="stat-label">Em Multas de Taxa</div>
+    </div>
+    <div class="stat-block r-right d3">
+      <div class="stat-num"><span id="c3">0</span>%</div>
+      <div class="stat-label">Taxa de Entrega</div>
+    </div>
+    <div class="stat-block r-right d4">
+      <div class="stat-num"><span id="c4">0</span>h</div>
+      <div class="stat-label">Suporte Pós-Compra</div>
+    </div>
+  </div>
+
+  <div class="hero-rule"></div>
+</section>
+
+<hr class="rule">
+
+<!-- ▓▓▓ GARIMPO ▓▓▓ -->
+<section class="garimpo">
+  <div class="garimpo-grid">
+
+    <div>
+      <div class="section-eyebrow r-up">Estado da Arte</div>
+      <h2 class="section-title r-up d1">
+        As Planilhas que<br>
+        <i>Ninguém</i> Mostra<br>
+        <span class="ghost">de Graça.</span>
+      </h2>
+      <p class="section-body r-up d2">
+        Enquanto todo mundo busca às cegas, os alunos do Ponte Express
+        têm acesso direto às minhas planilhas internas — centenas de
+        links verificados, filtrados por reputação, qualidade de foto
+        e histórico de entrega.
+      </p>
+
+      <div class="bonus-cards r-up d3">
+        <div class="bonus-card">
+          <h4>🗺️ O Mapa do Tesouro Chinês</h4>
+          <p>+200 links diretos para os melhores sellers de Taobao, Weidian e 1688 — por categoria, já avaliados e prontos para o primeiro pedido.</p>
+        </div>
+        <div class="bonus-card">
+          <h4>📊 Planilha de Custo Real</h4>
+          <p>Insira preço + peso + frete e veja na hora o custo total e sua margem de economia. Editável no Google Sheets.</p>
+        </div>
+        <div class="bonus-card">
+          <h4>🗺️ Guia Visual de Rastreio</h4>
+          <p>Entenda cada status de rastreio chinês e saiba exatamente o que fazer em cada etapa da entrega.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="r-right">
+      <p style="font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cream-3);margin-bottom:.5rem;">Plataformas cobertas</p>
+      <div class="platform-list">
+        <div class="plat-row">
+          <span class="plat-idx">01</span>
+          <span class="plat-name">Hubbuy</span>
+          <span class="plat-tag-new lacre">Principal</span>
+          <span class="plat-accent" style="background:var(--lacre)"></span>
+        </div>
+        <div class="plat-row">
+          <span class="plat-idx">02</span>
+          <span class="plat-name">Hoobuy</span>
+          <span class="plat-tag-new lacre">Principal</span>
+          <span class="plat-accent" style="background:var(--lacre)"></span>
+        </div>
+        <div class="plat-row">
+          <span class="plat-idx">03</span>
+          <span class="plat-name">Taobao</span>
+          <span class="plat-tag-new gold">Fonte</span>
+          <span class="plat-accent" style="background:var(--amber)"></span>
+        </div>
+        <div class="plat-row">
+          <span class="plat-idx">04</span>
+          <span class="plat-name">Weidian</span>
+          <span class="plat-tag-new gold">Elite</span>
+          <span class="plat-accent" style="background:var(--amber)"></span>
+        </div>
+        <div class="plat-row">
+          <span class="plat-idx">05</span>
+          <span class="plat-name">1688</span>
+          <span class="plat-tag-new gold">Atacado</span>
+          <span class="plat-accent" style="background:var(--amber)"></span>
+        </div>
+      </div>
+
+      <!-- MJ Prompt box -->
+      <div style="margin-top:2.5rem;padding:1.2rem 1.4rem;border:1px solid var(--line-gold);background:var(--amber-dim);">
+        <p style="font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem;">Prompt Midjourney — Hero</p>
+        <p style="font-size:.75rem;color:var(--cream-3);line-height:1.65;font-style:italic;">"Isometric 3D illustration, dark #0A0A0A background, glowing cargo route arching China→Brazil, translucent packages, luxury sneaker + smartphone inside. Neon #FF6600 + #EE1C25 accents. Ultra-premium, editorial. —ar 16:9 —v 6 —style raw"</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ▓▓▓ 5 STEPS ▓▓▓ -->
+<section class="steps" id="steps">
+  <div class="steps-inner">
+    <div class="steps-header">
+      <div class="section-eyebrow r-up">O Método</div>
+      <h2 class="section-title r-up d1">
+        O Processo em<br>
+        <i>5 Passos.</i><br>
+        <span class="ghost">Zero Lacuna.</span>
+      </h2>
+      <p class="section-body r-up d2">Cada passo foi destilado de milhares de pedidos reais. Sem etapa pulada, sem risco escondido.</p>
+    </div>
+
+    <div class="timeline" style="position:relative;">
+      <div class="plane-wrap" id="planeEl">✈</div>
+
+      <div class="timeline-item r-up">
+        <div class="ti-meta">
+          <span class="ti-num">PASSO 01</span>
+          <span class="ti-cat">Configuração</span>
+        </div>
+        <div class="ti-title">A Base Elite</div>
+        <p class="ti-body">Criamos sua conta no Hubbuy e Hoobuy do zero — em Real ou Dólar, com VPN quando necessário, pagamento configurado e endereço de armazém validado. Nenhum campo em branco, nenhuma dúvida.</p>
+        <div class="ti-pills">
+          <span class="ti-pill">Criação de Conta</span><span class="ti-pill">Pagamento Internacional</span><span class="ti-pill">Endereço de Armazém</span><span class="ti-pill">VPN (quando usar)</span>
+        </div>
+      </div>
+
+      <div class="timeline-item r-up d1">
+        <div class="ti-meta">
+          <span class="ti-num">PASSO 02</span>
+          <span class="ti-cat">Seleção</span>
+        </div>
+        <div class="ti-title">O Garimpo de Ouro</div>
+        <p class="ti-body">Como encontrar produtos 1:1 e eletrônicos de confiança usando filtros avançados, lendo avaliações em chinês e identificando sellers com histórico real de qualidade.</p>
+        <div class="ti-pills">
+          <span class="ti-pill">Produtos 1:1</span><span class="ti-pill">Eletrônicos Verificados</span><span class="ti-pill">Leitura de Reviews</span><span class="ti-pill">Sellers Confiáveis</span>
+        </div>
+      </div>
+
+      <div class="timeline-item r-up d2">
+        <div class="ti-meta">
+          <span class="ti-num">PASSO 03</span>
+          <span class="ti-cat">Qualidade</span>
+        </div>
+        <div class="ti-title">Inspeção no Armazém</div>
+        <p class="ti-body">Você aprende a analisar cada foto QC — costuras, acabamentos, seriais de eletrônicos, logos e embalagens — e a solicitar ângulos específicos. Você nunca paga frete por algo não aprovado visualmente.</p>
+        <div class="ti-pills">
+          <span class="ti-pill">Fotos QC</span><span class="ti-pill">Checklist de Análise</span><span class="ti-pill">Solicitação de Ângulos</span><span class="ti-pill">Rejeição com Reembolso</span>
+        </div>
+      </div>
+
+      <div class="timeline-item r-up d3">
+        <div class="ti-meta">
+          <span class="ti-num">PASSO 04</span>
+          <span class="ti-cat">Logística</span>
+        </div>
+        <div class="ti-title">Blindagem Logística</div>
+        <p class="ti-body">O segredo que ninguém fala: vácuo, proteção de cantos, remoção de caixas originais e consolidação estratégica para reduzir peso volumétrico e custo de frete em até 40%.</p>
+        <div class="ti-pills">
+          <span class="ti-pill">Embalagem a Vácuo</span><span class="ti-pill">Remoção de Caixas</span><span class="ti-pill">Proteção de Cantos</span><span class="ti-pill">Consolidação</span><span class="ti-pill">Escolha de Frete</span>
+        </div>
+      </div>
+
+      <div class="timeline-item r-up d4">
+        <div class="ti-meta">
+          <span class="ti-num">PASSO 05</span>
+          <span class="ti-cat">Alfândega</span>
+        </div>
+        <div class="ti-title">Chegada em Casa</div>
+        <p class="ti-body">Estratégias legais e atualizadas de declaração de valor — o que declarar, como, em que modalidade de envio e o que fazer se o pacote for retido. Passando limpo na última milha.</p>
+        <div class="ti-pills">
+          <span class="ti-pill">Declaração de Valor</span><span class="ti-pill">Modalidade de Envio</span><span class="ti-pill">Retenção Aduaneira</span><span class="ti-pill">Rastreio Pós-Envio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ▓▓▓ PRICING ▓▓▓ -->
+<section class="pricing" id="pricing">
+  <div class="pricing-header">
+    <div class="section-eyebrow r-up">Investimento</div>
+    <h2 class="section-title r-up d1">Escolha Sua<br><i>Experiência.</i></h2>
+    <p class="section-body r-up d2">Duas formas de dominar a importação. Mesma qualidade, intensidade diferente.</p>
+  </div>
+
+  <div class="pricing-grid r-up d2">
+
+    <!-- GRAVADO -->
+    <div class="plan">
+      <div class="plan-eyebrow">Opção 01</div>
+      <div class="plan-name">Método Gravado</div>
+      <p class="plan-pitch">Acesso imediato a todo o conteúdo em vídeo. Aprenda no seu ritmo, reveja quantas vezes quiser, aplique com calma.</p>
+
+      <div class="plan-price-wrap">
+        <span class="plan-cur">R$</span>
+        <span class="plan-price counter-price" data-target="297">0</span>
+        <span class="plan-period">pagamento único</span>
+      </div>
+
+      <ul class="plan-feats">
+        <li><span class="feat-mark">◆</span><span>5 módulos completos em vídeo HD</span></li>
+        <li><span class="feat-mark">◆</span><span>Acesso vitalício + atualizações grátis</span></li>
+        <li><span class="feat-mark">◆</span><span><strong>Bônus:</strong> O Mapa do Tesouro Chinês (200+ links)</span></li>
+        <li><span class="feat-mark">◆</span><span><strong>Bônus:</strong> Planilha de Custo Real editável</span></li>
+        <li><span class="feat-mark">◆</span><span><strong>Bônus:</strong> Guia Visual de Rastreio e Status</span></li>
+        <li><span class="feat-mark">◆</span><span>Comunidade privada no Telegram</span></li>
+        <li><span class="feat-mark">◆</span><span>Suporte de 72h para dúvidas pós-módulos</span></li>
+      </ul>
+
+      <a href="#" class="btn-plan-ghost">Quero o Acesso Gravado</a>
+    </div>
+
+    <!-- AO VIVO -->
+    <div class="plan hero-plan">
+      <div class="plan-scarcity">⚠ Apenas 8 vagas — atenção total garantida</div>
+      <div class="plan-eyebrow">Opção 02 — Experiência Completa</div>
+      <div class="plan-name">Live Experience</div>
+      <p class="plan-pitch">Eu pego na sua mão. Criamos a conta juntos, escolhemos o produto e fazemos o seu primeiro pedido chegar na sua porta — em tempo real.</p>
+
+      <div class="plan-price-wrap">
+        <span class="plan-cur">R$</span>
+        <span class="plan-price counter-price" data-target="597">0</span>
+        <span class="plan-period">pagamento único</span>
+      </div>
+
+      <ul class="plan-feats">
+        <li><span class="feat-mark">◆</span><span>Tudo do plano Gravado incluso</span></li>
+        <li><span class="feat-mark">◆</span><span>Sessão ao vivo de 3h comigo (gravada para você)</span></li>
+        <li><span class="feat-mark">◆</span><span>Fazemos o <strong>primeiro pedido juntos</strong>, ao vivo</span></li>
+        <li><span class="feat-mark">◆</span><span>Canal VIP de suporte por <strong>30 dias</strong></span></li>
+        <li><span class="feat-mark">◆</span><span>Revisão do seu pedido antes de enviar</span></li>
+        <li><span class="feat-mark">◆</span><span>Grupo exclusivo de alunos da turma ao vivo</span></li>
+        <li><span class="feat-mark">◆</span><span><strong>Bônus Extra:</strong> Rolodex de Fornecedores Premium</span></li>
+      </ul>
+
+      <a href="#" class="btn-plan-main">Garantir Minha Vaga ao Vivo →</a>
+    </div>
+
+  </div>
+
+  <p class="pricing-footer r-up d3">🔒 Pagamento 100% seguro via Hotmart &nbsp;·&nbsp; Pix, Cartão ou Boleto &nbsp;·&nbsp; Parcelamento em até 12×</p>
+</section>
+
+<hr class="rule">
+
+<!-- ▓▓▓ GUARANTEE ▓▓▓ -->
+<section class="guarantee">
+  <div class="guarantee-emblem r-fade">
+    <div class="g-num">7</div>
+    <div class="g-label">dias de garantia</div>
+  </div>
+  <div class="guarantee-copy r-up d1">
+    <h3>Risco Zero. Palavra de Honra.</h3>
+    <p>Se em 7 dias você não sentir que o Ponte Express vale cada centavo, basta uma mensagem e devolvo 100% do valor — sem perguntas, sem formulário, sem burocracia. Eu confio no método. Você pode confiar também.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ▓▓▓ FAQ ▓▓▓ -->
+<section class="faq-section">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <div class="section-eyebrow r-up">Perguntas Frequentes</div>
+      <h2 class="section-title r-up d1">Suas Dúvidas,<br><i>Respondidas.</i></h2>
+    </div>
+
+    <div class="faq-item open r-up d1">
+      <div class="faq-q" onclick="faqToggle(this)">
+        <span class="faq-q-text">Vou ser taxado pela Receita Federal?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-body">O Passo 5 é inteiramente dedicado às <strong>estratégias legais de declaração</strong> que minimizam esse risco. Você aprende os limites de isenção atuais, como escolher a modalidade de envio correta, e o protocolo exato caso algum pacote seja retido.</div>
+    </div>
+
+    <div class="faq-item r-up d2">
+      <div class="faq-q" onclick="faqToggle(this)">
+        <span class="faq-q-text">É seguro pagar via Pix ou cartão em sites chineses?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-body">Sim — você não paga diretamente nos sites chineses. O Hubbuy e o Hoobuy funcionam como <strong>intermediários brasileiros</strong>: você deposita em Real ou Dólar na plataforma, que compra por você. Sem risco de chargeback ou golpe.</div>
+    </div>
+
+    <div class="faq-item r-up d3">
+      <div class="faq-q" onclick="faqToggle(this)">
+        <span class="faq-q-text">E se o produto chegar errado ou de qualidade ruim?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-body">É para isso que existe o Passo 3 — <strong>Inspeção QC no Armazém</strong>. Antes do frete, o armazém fotografa seu produto e você aprova ou rejeita. Se rejeitar, abre disputa e recebe o reembolso. Você nunca paga frete por algo não aprovado visualmente.</div>
+    </div>
+
+    <div class="faq-item r-up d4">
+      <div class="faq-q" onclick="faqToggle(this)">
+        <span class="faq-q-text">Preciso ter experiência com importação?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-body">Não. O Passo 1 começa do zero absoluto. O método foi desenhado para funcionar tanto para <strong>iniciantes completos</strong> quanto para quem já importou e quer escalar com mais segurança e economia.</div>
+    </div>
+
+    <div class="faq-item r-up d5">
+      <div class="faq-q" onclick="faqToggle(this)">
+        <span class="faq-q-text">Quando acontece a mentoria ao vivo?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-body">Após fechar a turma, você recebe um e-mail com data e horário. As sessões acontecem nos fins de semana e são <strong>gravadas</strong> — acesso à gravação em até 24h se não puder ao vivo. Vagas limitadas para garantir atenção individual.</div>
+    </div>
+
+    <div class="faq-item r-up">
+      <div class="faq-q" onclick="faqToggle(this)">
+        <span class="faq-q-text">O conteúdo fica desatualizado rápido?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-body">Não. O acesso é vitalício e inclui <strong>todas as atualizações futuras</strong> sem custo extra. Sempre que as plataformas ou regras aduaneiras mudam, o material é revisado e você recebe o novo conteúdo automaticamente.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ▓▓▓ FINAL CTA ▓▓▓ -->
+<section class="final">
+  <div class="final-eyebrow r-up">A Decisão é Sua</div>
+  <h2 class="r-up d1">
+    O Produto Está<br>
+    <em>Na China.</em><br>
+    E o Dinheiro<br>
+    <em>Está na Sua Mão.</em>
+  </h2>
+  <p class="r-up d2">Cada dia que passa é mais um produto pago 5× mais caro, mais uma taxa que poderia ser evitada. O método existe.</p>
+  <div class="r-up d3">
+    <a href="#pricing" class="btn-primary" style="font-size:.8rem;padding:1.1rem 2.8rem;">
+      Quero Dominar a Importação Agora
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+  <div class="final-trust r-up d4">
+    <span>Garantia de 7 dias</span>
+    <span>Pagamento 100% Seguro</span>
+    <span>Acesso Imediato</span>
+  </div>
+</section>
+
+<!-- ▓▓▓ FOOTER ▓▓▓ -->
+<footer>
+  <div class="footer-logo">Ponte <span>Express</span></div>
+  <p>© 2025 Ponte Express · Todos os direitos reservados</p>
+  <p>Política de Privacidade · Termos de Uso</p>
+</footer>
+
+<script>
+/* ══════════════════════════════
+   1. SCROLL REVEAL
+══════════════════════════════ */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.r-up,.r-left,.r-right,.r-fade').forEach(el => obs.observe(el));
+
+/* ══════════════════════════════
+   2. HERO COUNTERS (animate on load)
+══════════════════════════════ */
+function countUp(el, target, suffix, duration) {
+  const start = performance.now();
+  const tick = now => {
+    const t = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - t, 4);
+    const val = Math.floor(ease * target);
+    el.textContent = (val >= 1000 ? val.toLocaleString('pt-BR') : val) + (suffix || '');
+    if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = (target >= 1000 ? target.toLocaleString('pt-BR') : target) + (suffix || '');
+  };
+  requestAnimationFrame(tick);
+}
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    countUp(document.getElementById('c1'), 4800, '', 2000);
+    countUp(document.getElementById('c3'), 98, '', 1800);
+    countUp(document.getElementById('c4'), 72, '', 1500);
+  }, 600);
+});
+
+/* price counters on scroll */
+const pObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.done) {
+      e.target.dataset.done = '1';
+      countUp(e.target, parseInt(e.target.dataset.target), '', 1200);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter-price').forEach(el => pObs.observe(el));
+
+/* ══════════════════════════════
+   3. FLOATING PARTICLES (hero)
+══════════════════════════════ */
+const pc = document.getElementById('heroParticles');
+if (pc) {
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    const size = Math.random() * 3 + 1.5;
+    const colors = ['rgba(200,16,46,.3)', 'rgba(212,137,10,.2)', 'rgba(237,232,223,.08)'];
+    Object.assign(p.style, {
+      position: 'absolute',
+      left: Math.random() * 100 + '%',
+      bottom: '-10px',
+      width: size + 'px', height: size + 'px',
+      borderRadius: '50%',
+      background: colors[Math.floor(Math.random() * colors.length)],
+      animation: `drift-up ${Math.random() * 14 + 8}s ${Math.random() * 12}s linear infinite`,
+      pointerEvents: 'none'
+    });
+    pc.appendChild(p);
+  }
+}
+
+/* ══════════════════════════════
+   4. PLANE ALONG TIMELINE
+══════════════════════════════ */
+const planeEl = document.getElementById('planeEl');
+const timeline = document.querySelector('.timeline');
+
+function movePlane() {
+  if (!planeEl || !timeline) return;
+  const items = timeline.querySelectorAll('.timeline-item');
+  const wh = window.innerHeight;
+  let best = null;
+  items.forEach(item => {
+    const r = item.getBoundingClientRect();
+    const mid = r.top + r.height * 0.25;
+    if (mid > 0 && mid < wh * 0.55) {
+      const tlR = timeline.getBoundingClientRect();
+      best = r.top - tlR.top;
+    }
+  });
+  if (best !== null) {
+    planeEl.style.top = Math.max(0, best - 2) + 'px';
+    planeEl.style.opacity = '1';
+  }
+}
+setTimeout(movePlane, 400);
+
+/* ══════════════════════════════
+   5. FAQ TOGGLE
+══════════════════════════════ */
+function faqToggle(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ══════════════════════════════
+   6. SMOOTH SCROLL
+══════════════════════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+/* ══════════════════════════════
+   7. NAV COMPRESS on scroll
+══════════════════════════════ */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.style.padding = window.scrollY > 50 ? '.7rem 6vw' : '1.2rem 6vw';
+  movePlane();
+}, { passive: true });
+</script>
+</body>
+</html>
